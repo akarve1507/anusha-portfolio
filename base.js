@@ -1,4 +1,10 @@
-const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// CALM: the still version. Used when the visitor turned motion off, saves data or is on a very slow connection, when the
+// device cannot draw the silk, and later (in paint) when it turns out too slow. ?static and ?moving force it either way.
+const NET=navigator.connection||{},ASK=location.search,TTFB=(performance.getEntriesByType('navigation')[0]||{}),WAITED=TTFB.responseStart-TTFB.requestStart||0;
+const GL=(()=>{try{const g=document.createElement('canvas').getContext('webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch{return false}})()&&!/flat/.test(ASK);
+const LIGHT=NET.saveData||/2g|3g/.test(NET.effectiveType)||WAITED>1500||/static/.test(ASK); // a smaller photo
+let CALM=!/moving/.test(ASK)&&(matchMedia('(prefers-reduced-motion:reduce)').matches||NET.saveData||/2g/.test(NET.effectiveType)||WAITED>3000||/static/.test(ASK))||!GL;
+if(!GL)document.body.classList.add('flat');const PHOTO=LIGHT?'me-light.webp':'me.webp';
 const PAGES=['Home','Experience','Projects: dengue risk','Projects: SponsorScope','Projects: HeatRoute SD','Education','Contact'],LAST=PAGES.length-1,MENU=[['Home',0],['Education',5],['Experience',1],['Projects',2],['Contact',6]],ONE=!!document.getElementById('silk'),ORDER=ONE?[0,5,1,2,6]:[0,5,1,2,3,4,6]; // Silk shows the three projects on one page; // three projects share the Projects button
 const LOGO=mark();
 let page=0;const onGo=[];
@@ -33,12 +39,13 @@ const START=performance.now();let FR=1;const pull=r=>CALM?1:1-(1-r)**FR;
 const mouse=[.7,.5,0];addEventListener('pointermove',e=>{const x=e.clientX/innerWidth,y=1-e.clientY/innerHeight;mouse[2]=Math.min(1,mouse[2]+Math.hypot(x-mouse[0],y-mouse[1])*2.5);mouse[0]=x;mouse[1]=y},{passive:true});setInterval(()=>mouse[2]*=.93,30);
 // full-screen shader helper
  // how far the camera has travelled along the cloth
-function paint(canvas,frag,set,scale=1,alpha=false){
+let SLOWEST=0;
+function paint(canvas,frag,set,scale=1,alpha=false){if(!GL)return;
   const gl=canvas.getContext('webgl',{alpha,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return;
   const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,'precision highp float;uniform vec2 R;uniform float T;'+frag]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}
   gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
   const u=n=>gl.getUniformLocation(p,n);let last=0;
-  const f=now=>{if(!canvas.isConnected){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();return}requestAnimationFrame(f);if(document.hidden||(CALM&&now-last<200))return;FR=Math.min(8,(now-last)/16.7);last=now;const w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+  const f=now=>{if(!canvas.isConnected){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();return}requestAnimationFrame(f);if(document.hidden||(CALM&&now-last<200))return;if(!CALM&&last&&!/moving/.test(ASK)){SLOWEST=now-last>60?SLOWEST+1:Math.max(0,SLOWEST-2);if(SLOWEST>45)CALM=true}FR=Math.min(8,(now-last)/16.7);last=now;const w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
     gl.uniform2f(u('R'),w,h);gl.uniform1f(u('T'),CALM?20:(now-START)/1000);set(gl,u);gl.drawArrays(gl.TRIANGLES,0,3)};requestAnimationFrame(f)}
 
 // the logo plays again when the pointer reaches it

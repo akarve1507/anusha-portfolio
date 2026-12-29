@@ -15,7 +15,7 @@ function sweep(cv,im,k){const w=Math.round(cv.clientWidth*Math.min(devicePixelRa
   const g=cv.getContext('2d'),q=o.getContext('2d'),G=g.createLinearGradient(-30,-30,250,250);G.addColorStop(0,css.getPropertyValue('--p1').trim());G.addColorStop(1,css.getPropertyValue('--p2').trim());
   lay(g,brush.B,k,G);lay(q,brush.F,k,'#000');q.globalCompositeOperation='source-in';q.drawImage(im,8,12,208,208);g.setTransform(1,0,0,1,0,0);g.drawImage(o,0,0)}
 const HOMES=[
-{name:'Opening',html:()=>`<div class="h-open"><div class="pic" aria-hidden="true"><div class="who"><img src="me.webp" alt=""></div></div><h1>Anusha Karve</h1>${HOME_DATA}</div>`,
+{name:'Opening',html:()=>`<div class="h-open"><div class="pic" aria-hidden="true"><div class="who"><img src="${PHOTO}" alt=""></div></div><h1>Anusha Karve</h1>${HOME_DATA}</div>`,
  run(sec){ // data points fly in, draw her face, then give way to the photo
   const t=sec.querySelector('.h-open'),im=t.querySelector('img'),cv=document.createElement('canvas');if(CALM)return()=>{};
   let ok=1;t.classList.add('wait');cv.className='dots';const body=document.body.classList;body.add('drawing');const done=()=>{t.classList.remove('wait');body.remove('drawing');cv.remove()},safe=setTimeout(done,6000);
@@ -30,7 +30,7 @@ const HOMES=[
     for(let b=0;b<K;b++){g.fillStyle=col[b];for(const p of bin[b]){let k=Math.min(1,Math.max(0,(T-p[4])/.82));k=1-Math.pow(1-k,3.4);const s=p[5]*(1+(1-k)*.4),w=(1-k)*26,o=out*out*70;g.fillRect(p[2]+(p[0]-p[2])*k+Math.sin(p[6]+k*5)*w+Math.cos(p[6])*o-s/2,p[3]+(p[1]-p[3])*k+Math.cos(p[6]+k*5)*w+Math.sin(p[6])*o-s/2,s,s)}}
     requestAnimationFrame(f)})(t0)}).catch(done);
   return()=>{ok=0;clearTimeout(safe);body.remove('drawing');cv.remove()}}},
-{name:'Cover',html:()=>`<div class="h-cover"><h1 aria-label="Anusha Karve"><span class="n1" aria-hidden="true"><i>Anusha</i></span><img src="me.webp" alt=""><span class="n2" aria-hidden="true"><i>Karve</i></span></h1>${HOME_SILK}</div>`},
+{name:'Cover',html:()=>`<div class="h-cover"><h1 aria-label="Anusha Karve"><span class="n1" aria-hidden="true"><i>Anusha</i></span><img src="${PHOTO}" alt=""><span class="n2" aria-hidden="true"><i>Karve</i></span></h1>${HOME_SILK}</div>`},
 {name:'Painted',html:()=>`<div class="h-paint"><div class="pic"><div class="art" role="img" aria-label="Portrait of Anusha Karve"><canvas></canvas></div></div><div class="txt"><h1>Anusha Karve</h1>${HOME_INK}</div></div>`,
  run(sec){const cv=sec.querySelector('.art canvas'),im=new Image;let ok=1,T=CALM?1:0,last=0;im.src='me.webp';const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,again=()=>{if(ok&&T>=1)sweep(cv,im,1)},ro=new ResizeObserver(again);
   im.decode().then(()=>{if(!ok)return;ro.observe(cv);if(CALM)return again();requestAnimationFrame(function f(t){if(!ok)return;T=Math.min(1,T+(last?Math.min(34,t-last):0)/1150);last=t;sweep(cv,im,ease(T));if(T<1)requestAnimationFrame(f)})});
