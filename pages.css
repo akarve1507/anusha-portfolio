@@ -166,3 +166,5 @@ body.unveil .h-cover .n1 i{transform:translateX(-9vw)}body.unveil .h-cover .n2 i
 @media(max-aspect-ratio:999/1000) and (max-height:560px){.trio .did{display:none}}@media(max-aspect-ratio:999/1000) and (max-height:400px){.trio article{grid-template-columns:38% minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;column-gap:1em}.trio .sc{height:100%}.trio .hd{padding:0}.trio h3{font-size:1.12em}}
 @media(min-aspect-ratio:1/1){.prj .trio{padding-top:calc(var(--F)*.16)}}@media(max-aspect-ratio:999/1000){.prj .trio{padding-top:calc(var(--F)*.42)}}
 .talk.late,.talk.late *{animation:none!important}
+/* phones with room for it: one course to a line, so that the two degrees fill the screen evenly */
+@media(max-aspect-ratio:999/1000) and (max-width:619px) and (min-height:640px){.edu li{display:block}.edu li:not(:last-child)::after,.edu li.lab::after{content:none!important}.edu li.lab{margin:0}.edu ul{line-height:1.36}.deg2 ul{margin-top:.6em!important}.edu{font-size:max(14px,min(4.15vw,calc(2.3*var(--vh))))}}
