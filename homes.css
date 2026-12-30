@@ -36,7 +36,7 @@ dl{margin:0;display:grid;gap:.55em;width:min(29em,41vw)}dl div{display:grid;grid
 .who,.art{width:min(100cqh,calc(100cqw + var(--pad)*1.6));right:calc(var(--pad)*-.8)}
 .h-cover{display:grid;height:100%;grid-template-rows:minmax(0,1fr) auto}.h-cover h1{position:relative;inset:auto;container-type:size;font-size:inherit}
 .n1{left:-.06em;top:0;font-size:min(29.5cqw,30cqh)}.n2{right:-.06em;bottom:0;font-size:min(29.5cqw,26cqh)}.h-cover img{width:min(calc(100cqh - 11cqw),138cqw);-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
-.h-cover{--g:.4em;grid-template-rows:minmax(0,1fr) repeat(4,auto);row-gap:.4em;padding-bottom:max(1.1em,calc(env(safe-area-inset-bottom,0px) + 10px))}.foot{display:contents}.foot>*,.side{animation:up .8s .5s backwards}.h-cover .lead{margin-top:.5em}.foot .deg{order:1}.side{order:2;position:static;gap:.4em}.foot .links{order:3}.foot .lead,.side .open{font-size:1.12em;max-width:none}}
+.h-cover{--g:.4em;grid-template-rows:minmax(0,1fr) repeat(4,auto);row-gap:.4em;padding-bottom:max(1.1em,calc(var(--ub) + 10px))}.foot{display:contents}.foot>*,.side{animation:up .8s .5s backwards}.h-cover .lead{margin-top:.5em}.foot .deg{order:1}.side{order:2;position:static;gap:.4em}.foot .links{order:3}.foot .lead,.side .open{font-size:1.12em;max-width:none}}
 @media(max-height:760px) and (max-aspect-ratio:999/1000){.now{display:none!important}.txt,.h-open{gap:.6em!important}dl{gap:.25em}}
 @media(max-height:620px) and (max-aspect-ratio:999/1000){.gpa,.deg{display:none!important}.side .skill{display:none}.h-paint .lead{font-size:1.22em}}
 /* tiny square screens, such as the outside of a closed flip phone */
