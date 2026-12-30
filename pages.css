@@ -168,3 +168,4 @@ body.unveil .h-cover .n1 i{transform:translateX(-9vw)}body.unveil .h-cover .n2 i
 .talk.late,.talk.late *{animation:none!important}
 /* phones with room for it: one course to a line, so that the two degrees fill the screen evenly */
 @media(max-aspect-ratio:999/1000) and (max-width:619px) and (min-height:640px){.edu li{display:block}.edu li:not(:last-child)::after,.edu li.lab::after{content:none!important}.edu li.lab{margin:0}.edu ul{line-height:1.36}.deg2 ul{margin-top:.6em!important}.edu{font-size:max(14px,min(4.15vw,calc(2.3*var(--vh))))}}
+@media(max-aspect-ratio:999/1000) and (max-width:619px){.edu{padding-top:calc(3.6*var(--vh))}}
