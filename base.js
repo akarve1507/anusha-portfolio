@@ -13,7 +13,7 @@ const host=document.querySelector('main');
 PAGES.forEach((p,i)=>host.insertAdjacentHTML('beforeend',`<section class="s" data-i="${i}" aria-label="${p}"></section>`));
 const SEC=[...host.querySelectorAll('.s')],NAV=[...document.querySelectorAll('#tabs button')];
 function go(i){if(ONE&&(i===3||i===4))i=2;const was=page;page=Math.max(0,Math.min(LAST,i));SEC[page].scrollTop=0;SEC.forEach((s,k)=>{s.classList.toggle('on',k===page);s.inert=k!==page});const at=page>2&&page<5?2:page;NAV.forEach(b=>+b.dataset.go===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.page=page;onGo.forEach(f=>f(page,was))}
-const turn=d=>open||go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))]); // next or previous screen
+const turn=d=>open||page===2&&typeof STEP==='function'&&STEP(d)||go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))]); // next or previous screen
 // phones: one row with a menu button; the menu is the page's own silk with the five names on it
 let open=false,away=0;const MB=document.querySelector('.mb');
 const menu=(on,left)=>{if(on===open)return;open=on;const B=document.body.classList;B.toggle('menu',on);MB.setAttribute('aria-expanded',on);MB.firstChild.textContent=on?'Close':'Menu';SEC[page].inert=on;

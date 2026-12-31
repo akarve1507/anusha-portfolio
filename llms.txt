@@ -2,7 +2,7 @@
 
 > Anusha Karve is a data analyst and data scientist in San Diego, California. She is finishing a master’s in Computational Science, with Data Science, at San Diego State University, and is open to full-time roles from May 2027.
 
-Last checked: 2026-12-30. For anything not written here, please ask Anusha through the Contact page of her website or LinkedIn.
+Last checked: 2026-12-31. For anything not written here, please ask Anusha through the Contact page of her website or LinkedIn.
 
 ## Experience
 
@@ -12,9 +12,9 @@ Last checked: 2026-12-30. For anything not written here, please ask Anusha throu
 
 ## Projects
 
-- Can temperature help predict dengue? A model that turns daily weather into dengue risk. Still in progress. Python, SciPy, PyTorch.
-- CleanPolicy: can a computer learn to clean messy data? An AI agent that cleans data, built by a team of three. Anusha led data quality and testing, from validation rules to final evaluation. Python, NumPy, scikit-learn. [Demo](https://www.anushakarve.com/cleanpolicy.html) [Code](https://github.com/Bhargav-Shivbhakta/tabular-data-quality-audit)
-- SponsorScope: who really sponsors international students? A website that checks about 7,300 open jobs against about 600,000 visa records, so students can see who really sponsors. Python, SQL, GitHub Actions. [Website](https://akarve1507.github.io/sponsorscope/) [Code](https://github.com/akarve1507/sponsorscope)
+- Can temperature help predict dengue? A model that turns daily weather into dengue risk. Still in progress; the weather part is built, and 1,044 of 1,096 real days in Dhaka fall inside its range. Python, SciPy, PyTorch.
+- CleanPolicy: can a computer learn to clean messy data? An AI agent that learns to clean data. Anusha led data quality and testing, from validation rules to final evaluation. Python, NumPy, scikit-learn. [Demo](https://www.anushakarve.com/cleanpolicy.html) [Code](https://github.com/Bhargav-Shivbhakta/tabular-data-quality-audit)
+- SponsorScope: who really sponsors international students? A website that checks about 7,300 open jobs against about 600,000 visa records, so students can see who hires visa workers and what they pay. It updates itself every day. Python, SQL, GitHub Actions. [Website](https://akarve1507.github.io/sponsorscope/) [Code](https://github.com/akarve1507/sponsorscope)
 
 ## Education
 
