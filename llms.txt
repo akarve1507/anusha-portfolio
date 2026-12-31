@@ -1,0 +1,32 @@
+# Anusha Karve
+
+> Anusha Karve is a data analyst and data scientist in San Diego, California. She is finishing a master’s in Computational Science, with Data Science, at San Diego State University, and is open to full-time roles from May 2027.
+
+Last checked: 2026-12-30. For anything not written here, please ask Anusha through the Contact page of her website or LinkedIn.
+
+## Experience
+
+- Graduate Research Assistant, San Diego State University (August 2026 to now). Builds computer models of how temperature affects dengue risk, and checks them against real weather data.
+- Teaching Associate, College Algebra, San Diego State University (August 2026 to now). Teaches a class of about 200 students, studies their quiz results, and plans practice around what they find hard.
+- Data Analysis Intern, TechR Business Solutions (October 2023 to April 2024). Cleaned more than 5,000 legal records with Python and Excel, and wrote the rules so the team could reuse them.
+
+## Projects
+
+- Can temperature help predict dengue? A model that turns daily weather into dengue risk. Still in progress. Python, SciPy, PyTorch.
+- CleanPolicy: can a computer learn to clean messy data? An AI agent that cleans data, built by a team of three. Anusha led data quality and testing, from validation rules to final evaluation. Python, NumPy, scikit-learn. [Demo](https://www.anushakarve.com/cleanpolicy.html) [Code](https://github.com/Bhargav-Shivbhakta/tabular-data-quality-audit)
+- SponsorScope: who really sponsors international students? A website that checks about 7,300 open jobs against about 600,000 visa records, so students can see who really sponsors. Python, SQL, GitHub Actions. [Website](https://akarve1507.github.io/sponsorscope/) [Code](https://github.com/akarve1507/sponsorscope)
+
+## Education
+
+- Master’s in Computational Science, with Data Science, San Diego State University (2025 to 2027, GPA 3.9 out of 4.0). Courses: Data Quality and Assurance, Reinforcement Learning, Database Theory and Implementation.
+- Bachelor’s in Electronics and Computer Engineering, Savitribai Phule Pune University (2021 to 2025, GPA 8.9 out of 10). Ranked 1st in her college department. Courses: Data Mining and Warehousing, Business Intelligence, Database Management Systems.
+
+## Tools
+
+Python, SQL, Tableau, Power BI, NumPy, SciPy, scikit-learn, PyTorch
+
+## Contact
+
+- [Website](https://www.anushakarve.com/)
+- [LinkedIn](https://www.linkedin.com/in/anusha-k-057a28329/)
+- [GitHub](https://github.com/akarve1507)

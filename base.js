@@ -4,7 +4,7 @@ const NET=navigator.connection||{},ASK=location.search,TTFB=(performance.getEntr
 const GL=(()=>{try{const g=document.createElement('canvas').getContext('webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch{return false}})()&&!/flat/.test(ASK);
 const LIGHT=NET.saveData||/2g|3g/.test(NET.effectiveType)||WAITED>1500||/static/.test(ASK); // a smaller photo
 let CALM=!/moving/.test(ASK)&&(matchMedia('(prefers-reduced-motion:reduce)').matches||NET.saveData||/2g/.test(NET.effectiveType)||WAITED>3000||/static/.test(ASK))||!GL;
-if(!GL)document.body.classList.add('flat');const PHOTO=LIGHT?'me-light.webp?v=3':'me.webp?v=3';
+if(!GL)document.body.classList.add('flat');const PHOTO=LIGHT?'me-light.webp?v=4':'me.webp?v=4';
 const PAGES=['Home','Experience','Projects: dengue risk','Projects: SponsorScope','Projects: HeatRoute SD','Education','Contact'],LAST=PAGES.length-1,MENU=[['Home',0],['Education',5],['Experience',1],['Projects',2],['Contact',6]],ONE=!!document.getElementById('silk'),ORDER=ONE?[0,5,1,2,6]:[0,5,1,2,3,4,6]; // Silk shows the three projects on one page; // three projects share the Projects button
 const LOGO=mark();
 let page=0;const onGo=[];
