@@ -13,7 +13,8 @@ const host=document.querySelector('main');
 PAGES.forEach((p,i)=>host.insertAdjacentHTML('beforeend',`<section class="s" data-i="${i}" aria-label="${p}"></section>`));
 const SEC=[...host.querySelectorAll('.s')],NAV=[...document.querySelectorAll('#tabs button')];
 function go(i){if(ONE&&(i===3||i===4))i=2;const was=page;page=Math.max(0,Math.min(LAST,i));SEC[page].scrollTop=0;SEC.forEach((s,k)=>{s.classList.toggle('on',k===page);s.inert=k!==page});const at=page>2&&page<5?2:page;NAV.forEach(b=>+b.dataset.go===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.page=page;onGo.forEach(f=>f(page,was))}
-const turn=d=>open||page===2&&typeof STEP==='function'&&STEP(d)||go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))]); // next or previous screen
+const busy=()=>!!document.querySelector('dialog[open]'); // the message form is open
+const turn=d=>open||busy()||page===2&&typeof STEP==='function'&&STEP(d)||go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))]); // next or previous screen
 // phones: one row with a menu button; the menu is the page's own silk with the five names on it
 let open=false,away=0;const MB=document.querySelector('.mb');
 const menu=(on,left)=>{if(on===open)return;open=on;const B=document.body.classList;B.toggle('menu',on);MB.setAttribute('aria-expanded',on);MB.firstChild.textContent=on?'Close':'Menu';SEC[page].inert=on;
@@ -23,7 +24,7 @@ MB.addEventListener('click',()=>menu(!open));matchMedia('(max-aspect-ratio:999/1
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const i=+b.dataset.go;menu(false,i!==page);go(i)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open){menu(false);MB.focus()}});
 const OK=b=>!b.closest||!b.closest('input,textarea,select');
-addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||!OK(e.target))return;const k=e.key,on=/^(BUTTON|A)$/.test(e.target.tagName);
+addEventListener('keydown',e=>{if(busy()||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!OK(e.target))return;const k=e.key,on=/^(BUTTON|A)$/.test(e.target.tagName);
   if(/^(ArrowRight|ArrowDown|PageDown)$/.test(k)||(k===' '&&!on&&!e.shiftKey))turn(1);else if(/^(ArrowLeft|ArrowUp|PageUp)$/.test(k)||(k===' '&&!on))turn(-1);else if(k==='Home')go(0);else if(k==='End')go(LAST);else return;e.preventDefault()});
 // one scroll, one page: a gesture turns a single page however long it glides; the next page needs a new gesture
 const inner=d=>{const s=SEC[page];return s.scrollHeight-s.clientHeight>4&&!(s.getAnimations&&s.getAnimations({subtree:true}).some(a=>a.playState==='running'))&&(d>0?s.scrollTop+s.clientHeight<s.scrollHeight-4:s.scrollTop>4)};
