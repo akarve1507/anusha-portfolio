@@ -7,7 +7,7 @@ Last checked: 2027-01-01. For anything not written here, please ask Anusha throu
 ## Experience
 
 - Graduate Research Assistant, San Diego State University (August 2026 to now). Builds computer models of how temperature affects dengue risk, and checks them against real weather data.
-- Teaching Associate, College Algebra, San Diego State University (August 2026 to now). Teaches a class of about 200 students, studies their quiz results, and plans practice around what they find hard.
+- Teaching Associate, College Algebra, San Diego State University (August 2026 to now). Teaches and helps students, made practice books and practice exams for them, and uses their quiz results to plan what to practice next.
 - Data Analysis Intern, TechR Business Solutions (October 2023 to April 2024). Cleaned more than 5,000 legal records with Python and Excel, and wrote the rules so the team could reuse them.
 
 ## Projects

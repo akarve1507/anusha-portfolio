@@ -2,7 +2,7 @@
 const SDSU='San Diego State University',NBSP='\u00a0',THEME=['data','silk','ink'][homeId];
 const JOBS=[
  ['Graduate Research Assistant',`${SDSU}<br>August 2026 to present`,'I build computer models of how temperature affects mosquitoes and the risk of dengue. I write them in Python and check them against real weather data.'],
- ['Teaching Associate, College Algebra',`${SDSU}<br>August 2026 to present`,'I teach and support a class of about 200 students. I look at their quiz results, find what is hard for them, and plan practice around it.'],
+ ['Teaching Associate, College Algebra',`${SDSU}<br>August 2026 to present`,'I teach and help students, and I made practice books and practice exams for them. I use their quiz results to plan what to practice next.'],
  ['Data Analysis Intern','TechR Business Solutions<br>October 2023 to April 2024','I cleaned more than 5,000 legal case records with Python and Excel, and wrote down the rules so the team could use them again.']];
 const STUDY=[
  ['M.S. Computational Science, Data Science emphasis',`${SDSU}<br>August 2025 to May 2027`,'GPA 3.9 out of 4.0. My courses include databases, mathematical modeling, data quality and reinforcement learning.'],
@@ -26,7 +26,7 @@ const edu=()=>`<div class="edu slim behind"><div class="weave"><h2>Education</h2
 // Silk experience: a ribbon climbs three steps, one job on each, up to what she does now. The latest job is first for phones and screen readers.
 const STEPS=[
  ['Graduate Research Assistant',SDSU,`August${NBSP}2026 to now`,'I build computer models of how temperature affects dengue risk, and check them against real weather data.'],
- ['Teaching Associate, College Algebra',SDSU,`August${NBSP}2026 to now`,'I teach a class of about 200 students, study their quiz results, and plan practice around what they find hard.'],
+ ['Teaching Associate, College Algebra',SDSU,`August${NBSP}2026 to now`,'I teach and help students, and I made practice books and practice exams for them. I use their quiz results to plan what to practice next.'],
  ['Data Analysis Intern','TechR Business Solutions',`October${NBSP}2023 to April${NBSP}2024`,'I cleaned more than 5,000 legal records with Python and Excel, and wrote the rules so the team could reuse them.']];
 const climb=()=>`<div class="exp behind"><div class="weave"><h2>Experience</h2><canvas aria-hidden="true"></canvas></div><div class="steps">${STEPS.map(([a,b,c,d])=>`<article><h3>${a}</h3><p class="at">${b}</p><p class="at">${c}</p><p class="did">${d}</p></article>`).join('')}</div></div>`;
 // Silk projects: one at a time. The real project plays in its window, the words say what she can do, and how it went
