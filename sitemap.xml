@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.anushakarve.com/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://www.anushakarve.com/cleanpolicy.html</loc><lastmod>2026-12-31</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.anushakarve.com/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://www.anushakarve.com/anusha-karve.jpg</image:loc></image:image><image:image><image:loc>https://www.anushakarve.com/anusha-karve-data-analyst.jpg</image:loc></image:image><image:image><image:loc>https://www.anushakarve.com/anusha-karve.webp</image:loc></image:image></url>
+  <url><loc>https://www.anushakarve.com/cleanpolicy.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

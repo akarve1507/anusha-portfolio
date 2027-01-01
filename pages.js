@@ -22,7 +22,7 @@ const talk=()=>`<div class="pg ct ${THEME}">${THEME==='ink'?'<canvas class="stro
 const DEGREES=[
  ['Master’s','Computational Science, with Data Science',SDSU,`2025 to 2027. GPA${NBSP}3.9 out of${NBSP}4.0`,['Data Quality and Assurance','Reinforcement Learning','Database Theory and Implementation']],
  ['Bachelor’s','Electronics and Computer Engineering','Savitribai Phule Pune University',`2021 to 2025. GPA${NBSP}8.9 out of${NBSP}10`,['Data Mining and Warehousing','Business Intelligence','Database Management Systems'],'Ranked 1st in my college department']];
-const edu=()=>`<div class="edu slim behind"><div class="weave"><h2>Education</h2><canvas aria-hidden="true"></canvas></div><div class="deg2">${DEGREES.map(([a,b,c,d,L,k])=>`<article><div><h3>${a}</h3><p class="what">${b}</p><p>${c}</p><p>${d}</p>${k?`<p class="rank">${k}</p>`:''}</div><ul><li class="lab">Courses</li>${L.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></div>`;
+const edu=()=>`<div class="edu slim behind"><div class="weave"><h2>Education</h2><canvas aria-hidden="true"></canvas></div><div class="deg2">${DEGREES.map(([a,b,c,d,L,k])=>`<article><div><h3>${a}</h3><p class="what">${b}</p><p>${c}</p><p>${d}</p>${k?`<p class="rank">${k}</p><p class="more"><button data-go="3">Leadership and research</button></p>`:''}</div><ul><li class="lab">Courses</li>${L.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></div>`;
 // Silk experience: a ribbon climbs three steps, one job on each, up to what she does now. The latest job is first for phones and screen readers.
 const STEPS=[
  ['Graduate Research Assistant',SDSU,`August${NBSP}2026 to now`,'I build computer models of how temperature affects dengue risk, and check them against real weather data.'],
@@ -40,6 +40,19 @@ const TALE=[
  {k:'jobs',still:11.5,nm:'SponsorScope',g:'https://github.com/akarve1507/sponsorscope',d:'https://akarve1507.github.io/sponsorscope/',dt:'Open the site',q:'I build tools people can use',u:'Python, SQL, GitHub Actions',
   p:['International students can’t easily tell which companies sponsor visas.','I built a website that matches open jobs with 600,000 government visa records.','It shows who hires visa workers and what they pay. It’s live and updates itself every day.'],
   a:'A search on SponsorScope: three clicks take 7,301 jobs down to the 564 that fit, then a company page shows how many visa workers it hired and what they earn.'}];
+// the page behind the Bachelor's degree: what she led, and what she published
+const LED=[
+ ['Co-Head, ECOTRON','2022 to 2024','Helped lead our college’s technical festival, with more than 3,000 participants and 20 sponsors.'],
+ ['Secretary, Student Association','2022 to 2023','Organized workshops on AI, blockchain and the Internet of Things.'],
+ ['Treasurer, Rotaract Club','2023 to 2024','Managed the club’s finances and led community projects.'],
+ ['Volunteer, NSS and JIVIDHA','','Supported education and community programs.']];
+const PAPERS=[
+ ['Railway safety','10.17148/ijireeice.2024.12430','Sensors that warn of cracks, landslides, fog and heavy rain.'],
+ ['Mood prediction','10.55041/ijsrem37402','A system that predicts mood and gives personal suggestions.'],
+ ['Security of connected devices','10.17148/ijarcce.2024.131009','A review of how machine learning detects attacks.'],
+ ['Water management','10.36948/ijfmr.2024.v06i05.27573','A review of smart water technologies, as second author.']];
+const ug=()=>`<div class="ug"><div class="top"><p class="back"><button data-go="5" aria-label="Back to Education" title="Back to Education"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M26 10H3M11 2L3 10l8 8"/></svg></button></p><h2>Leadership and research</h2><p class="deg">B.E. Electronics and Computer Engineering, Savitribai Phule Pune University</p></div><section aria-label="Leadership"><div class="hd"><h3>Leadership</h3></div>${LED.map(([a,b,c])=>`<article><h4>${a}</h4>${b?`<p class="yr">${b}</p>`:''}<p class="did">${c}</p></article>`).join('')}</section><section aria-label="Research"><div class="hd"><h3>Research</h3><p>8 papers in 2024, 5 as first author</p></div>${PAPERS.map(([t,d,c])=>`<article><h4><a href="https://doi.org/${d}" target="_blank" rel="noopener">${t}</a></h4><p class="did">${c}</p></article>`).join('')}</section></div>`;
+const snugUg=sec=>{const p=sec.querySelector('.ug');for(let n=0;n<6;n++){p.dataset.snug=n;if(p.scrollHeight<=p.clientHeight+1&&[...p.querySelectorAll('section')].every(x=>x.lastElementChild.getBoundingClientRect().bottom<=p.getBoundingClientRect().bottom+1))break}};
 let SHOWN=+location.hash.split('-')[1]||0;
 // only plain view settings travel on to the demo
 const PASS=/^\?[\w=&.-]*$/.test(location.search)?location.search:'';
@@ -53,7 +66,7 @@ function tell(sec,wait,from){const A=[...sec.querySelectorAll('article')],B=[...
  const show=(n,by)=>{k=n;T=CALM?TALE[k].still||10.2:by?-.25:-wait;A.forEach((a,i)=>{a.classList.toggle('here',i===k);a.inert=i!==k});B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));draw();if(by&&!CALM)A[k].animate([{opacity:0,transform:`translateX(${by*28}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})};
  STEP=d=>{const n=k+d;if(n<0||n>last)return false;show(n,d);return true};sec.querySelector('.pick').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.k!==k)show(+b.dataset.k,Math.sign(b.dataset.k-k))};
  const step=t=>{if(!ok)return;if(!then)then=t;T+=Math.min(60,t-then)/1000;then=t;draw();requestAnimationFrame(step)},size=()=>{snug(sec);draw()},ro=new ResizeObserver(size);show(k,0);ro.observe(sec);document.fonts.ready.then(size);size();if(!CALM)requestAnimationFrame(step);return()=>{STEP=null;ro.disconnect();setTimeout(()=>ok=0,400)}}
-const VIEW=[null,()=>THEME==='silk'?climb():three('Experience',JOBS),()=>THEME==='silk'?tales():work(WORK[0],0),()=>work(WORK[1],1),()=>work(WORK[2],2),()=>THEME==='silk'?edu():three('Education',STUDY),THEME==='silk'?cover:talk];
+const VIEW=[null,()=>THEME==='silk'?climb():three('Experience',JOBS),()=>THEME==='silk'?tales():work(WORK[0],0),()=>THEME==='silk'?ug():work(WORK[1],1),()=>work(WORK[2],2),()=>THEME==='silk'?edu():three('Education',STUDY),THEME==='silk'?cover:talk];
 // one brush stroke, used behind a page of text or a picture
 const EASE=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const wideStroke=(()=>{const h=n=>{const s=Math.sin(n*91.7)*43758.5;return s-Math.floor(s)},nz=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return h(i)*(1-u)+h(i+1)*u};
@@ -67,7 +80,7 @@ function play(sec,i,from){const st=sec.querySelector('.stroke'),vz=sec.querySele
  const wake=()=>{if(ok&&!last&&!CALM)requestAnimationFrame(step)},ro=new ResizeObserver(()=>{if(!ok||last&&!CALM)return;const t=T;T=Math.min(T,1.9);draw();T=t;draw()});
  if(vz){vz.at=null;vz.onpointermove=e=>{const r=vz.getBoundingClientRect();vz.at=[e.clientX-r.left,e.clientY-r.top];over=1;wake();if(CALM)draw()};vz.onpointerleave=()=>{vz.at=null;over=0;wake();if(CALM)draw()}}
  for(const e of[st,vz])if(e)ro.observe(e);if(CALM){draw();setTimeout(draw,500)}else{draw();requestAnimationFrame(step)}return()=>{ok=0;ro.disconnect()}}
-let CAP=null,SPUN=false,TOPPED=false,TIED=false,PULL=false,MOVE=null,stopPage=null;onGo.push((a,b)=>{if(a===b)return;PULL=!CALM&&(a===1&&b===5&&SPUN||a===2&&b===1&&TOPPED&&THEME==='silk'||a===6&&b===2&&TIED);if(MOVE){MOVE.hold.cancel();MOVE=null}if(PULL)release(SEC[b],a);if(stopPage){stopPage();stopPage=null}if(VIEW[a]){SEC[a].innerHTML=VIEW[a]();const rb=SEC[a].querySelector('.weave');stopPage=rb?ribbon(rb,a===1?'steps':a===2?'line':'cap',a===5&&b===0?'unveil':PULL?'pull':''):play(SEC[a],a);if(PULL&&a===6){SEC[a].firstElementChild.classList.add('late');appear(SEC[a])}if(rb&&a===2){const line=stopPage,film=play(SEC[a],a,b);stopPage=()=>{line();film()}}}});
+let CAP=null,SPUN=false,TOPPED=false,TIED=false,PULL=false,MOVE=null,stopPage=null;onGo.push((a,b)=>{if(a===b)return;PULL=!CALM&&(a===1&&b===5&&SPUN||a===2&&b===1&&TOPPED&&THEME==='silk'||a===6&&b===2&&TIED);if(MOVE){MOVE.hold.cancel();MOVE=null}if(PULL)release(SEC[b],a);if(stopPage){stopPage();stopPage=null}if(VIEW[a]){SEC[a].innerHTML=VIEW[a]();const rb=SEC[a].querySelector('.weave');stopPage=rb?ribbon(rb,a===1?'steps':a===2?'line':'cap',a===5&&b===0?'unveil':PULL?'pull':''):play(SEC[a],a);if(PULL&&a===6){SEC[a].firstElementChild.classList.add('late');appear(SEC[a])}if(a===3&&THEME==='silk'){const f=()=>snugUg(SEC[3]),ro=new ResizeObserver(f),stop=stopPage;ro.observe(SEC[3]);document.fonts.ready.then(f);f();stopPage=()=>{ro.disconnect();stop()}}if(rb&&a===2){const line=stopPage,film=play(SEC[a],a,b);stopPage=()=>{line();film()}}}});
 
 // Education to Experience: the words go, the ribbon is drawn back out along its own line, emerald follows it into the blue
 // (silk.html), and the same ribbon comes in again as the steps. One clock, MOVE.t, drives the words, both ribbons and the

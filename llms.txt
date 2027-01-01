@@ -2,7 +2,7 @@
 
 > Anusha Karve is a data analyst and data scientist in San Diego, California. She is finishing a master’s in Computational Science, with Data Science, at San Diego State University, and is open to full-time roles from May 2027.
 
-Last checked: 2026-12-31. For anything not written here, please ask Anusha through the Contact page of her website or LinkedIn.
+Last checked: 2027-01-01. For anything not written here, please ask Anusha through the Contact page of her website or LinkedIn.
 
 ## Experience
 
@@ -20,6 +20,22 @@ Last checked: 2026-12-31. For anything not written here, please ask Anusha throu
 
 - Master’s in Computational Science, with Data Science, San Diego State University (2025 to 2027, GPA 3.9 out of 4.0). Courses: Data Quality and Assurance, Reinforcement Learning, Database Theory and Implementation.
 - Bachelor’s in Electronics and Computer Engineering, Savitribai Phule Pune University (2021 to 2025, GPA 8.9 out of 10). Ranked 1st in her college department. Courses: Data Mining and Warehousing, Business Intelligence, Database Management Systems.
+
+## Leadership, undergraduate years
+
+- Co-Head, ECOTRON, college technical festival (2022 to 2024). Helped lead the festival, with more than 3,000 participants and 20 sponsors.
+- Secretary, Student Association, college student association (2022 to 2023). Organized workshops on AI, blockchain and the Internet of Things.
+- Treasurer, Rotaract Club, college community service club (2023 to 2024). Managed the club’s finances and led community projects.
+- Volunteer, NSS and JIVIDHA, community service (undergraduate years). Supported education and community programs.
+
+## Research papers
+
+8 papers published in 2024, 5 as first author. Four of them:
+
+- [Enhancing Railway Resilience: Real-time Monitoring and Early Warning Systems](https://doi.org/10.17148/ijireeice.2024.12430). First author.
+- [Machine Learning based Mood Prediction and Recommendation System](https://doi.org/10.55041/ijsrem37402). First author.
+- [Enhancing Cybersecurity in IoT: A Review of Machine Learning Techniques for Intrusion Detection and Anomaly Detection](https://doi.org/10.17148/ijarcce.2024.131009). First author.
+- [Advanced Technologies for Sustainable Water Management: A Comprehensive Review](https://doi.org/10.36948/ijfmr.2024.v06i05.27573). Second author.
 
 ## Tools
 

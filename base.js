@@ -4,17 +4,17 @@ const NET=navigator.connection||{},ASK=location.search,TTFB=(performance.getEntr
 const GL=(()=>{try{const g=document.createElement('canvas').getContext('webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch{return false}})()&&!/flat/.test(ASK);
 const LIGHT=NET.saveData||/2g|3g/.test(NET.effectiveType)||WAITED>1500||/static/.test(ASK); // a smaller photo
 let CALM=!/moving/.test(ASK)&&(matchMedia('(prefers-reduced-motion:reduce)').matches||NET.saveData||/2g/.test(NET.effectiveType)||WAITED>3000||/static/.test(ASK))||!GL;
-if(!GL)document.body.classList.add('flat');const PHOTO=LIGHT?'me-light.webp?v=4':'me.webp?v=4';
-const PAGES=['Home','Experience','Projects: dengue risk','Projects: SponsorScope','Projects: HeatRoute SD','Education','Contact'],LAST=PAGES.length-1,MENU=[['Home',0],['Education',5],['Experience',1],['Projects',2],['Contact',6]],ONE=!!document.getElementById('silk'),ORDER=ONE?[0,5,1,2,6]:[0,5,1,2,3,4,6]; // Silk shows the three projects on one page; // three projects share the Projects button
+if(!GL)document.body.classList.add('flat');const PHOTO=LIGHT?'anusha-karve-small.webp':'anusha-karve.webp';
+const PAGES=['Home','Experience','Projects: dengue risk',document.getElementById('silk')?'Leadership and research':'Projects: SponsorScope','Projects: HeatRoute SD','Education','Contact'],LAST=PAGES.length-1,MENU=[['Home',0],['Education',5],['Experience',1],['Projects',2],['Contact',6]],ONE=!!document.getElementById('silk'),ORDER=ONE?[0,5,1,2,6]:[0,5,1,2,3,4,6]; // Silk shows the three projects on one page; // three projects share the Projects button
 const LOGO=mark();
 let page=0;const onGo=[];
 document.body.insertAdjacentHTML('afterbegin','<header>'+`<button data-go="0">${LOGO}<span>Anusha Karve</span></button><button class="mb" aria-expanded="false" aria-controls="tabs"><span>Menu</span><i aria-hidden="true"></i></button><nav id="tabs" aria-label="Pages">`+MENU.map(([p,i])=>`<button data-go="${i}">${p}</button>`).join('')+'</nav></header>');
 const host=document.querySelector('main');
 PAGES.forEach((p,i)=>host.insertAdjacentHTML('beforeend',`<section class="s" data-i="${i}" aria-label="${p}"></section>`));
 const SEC=[...host.querySelectorAll('.s')],NAV=[...document.querySelectorAll('#tabs button')];
-function go(i){if(ONE&&(i===3||i===4))i=2;const was=page;page=Math.max(0,Math.min(LAST,i));SEC[page].scrollTop=0;SEC.forEach((s,k)=>{s.classList.toggle('on',k===page);s.inert=k!==page});const at=page>2&&page<5?2:page;NAV.forEach(b=>+b.dataset.go===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.page=page;onGo.forEach(f=>f(page,was))}
+function go(i){if(ONE&&i===4)i=2;const was=page;page=Math.max(0,Math.min(LAST,i));SEC[page].scrollTop=0;SEC.forEach((s,k)=>{s.classList.toggle('on',k===page);s.inert=k!==page});const at=ONE&&page===3?5:page>2&&page<5?2:page;NAV.forEach(b=>+b.dataset.go===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.page=page;onGo.forEach(f=>f(page,was))}
 const busy=()=>!!document.querySelector('dialog[open]'); // the message form is open
-const turn=d=>open||busy()||page===2&&typeof STEP==='function'&&STEP(d)||go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))]); // next or previous screen
+const turn=d=>open||busy()||page===2&&typeof STEP==='function'&&STEP(d)||(ONE&&page===3?go(d>0?1:5):go(ORDER[Math.max(0,Math.min(ORDER.length-1,ORDER.indexOf(page)+d))])); // next or previous screen
 // phones: one row with a menu button; the menu is the page's own silk with the five names on it
 let open=false,away=0;const MB=document.querySelector('.mb');
 const menu=(on,left)=>{if(on===open)return;open=on;const B=document.body.classList;B.toggle('menu',on);MB.setAttribute('aria-expanded',on);MB.firstChild.textContent=on?'Close':'Menu';SEC[page].inert=on;
